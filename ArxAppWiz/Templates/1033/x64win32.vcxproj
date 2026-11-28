@@ -2,14 +2,142 @@
 <Project DefaultTargets="Build" ToolsVersion="Current"
   xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="2006R|Win32">
+      <Configuration>2006R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2006D|Win32">
+      <Configuration>2006D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2008R|Win32">
+      <Configuration>2008R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2008R|x64">
+      <Configuration>2008R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2008D|Win32">
+      <Configuration>2008D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2008D|x64">
+      <Configuration>2008D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2012D|Win32">
+      <Configuration>2012D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2012D|x64">
+      <Configuration>2012D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2012R|Win32">
+      <Configuration>2012R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2012R|x64">
+      <Configuration>2012R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2014R|Win32">
+      <Configuration>2014R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2014R|x64">
+      <Configuration>2014R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2014D|Win32">
+      <Configuration>2014D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2014D|x64">
+      <Configuration>2014D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2016R|Win32">
+      <Configuration>2016R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2016R|x64">
+      <Configuration>2016R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2016D|Win32">
+      <Configuration>2016D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2016D|x64">
+      <Configuration>2016D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2018R|Win32">
+      <Configuration>2018R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2018R|x64">
+      <Configuration>2018R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2018D|Win32">
+      <Configuration>2018D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2018D|x64">
+      <Configuration>2018D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2019R|x64">
+      <Configuration>2019R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2019D|x64">
+      <Configuration>2019D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2019R|Win32">
+      <Configuration>2019R</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2019D|Win32">
+      <Configuration>2019D</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2022D|x64">
+      <Configuration>2022D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2022R|x64">
+      <Configuration>2022R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>	
+    <ProjectConfiguration Include="2026R|x64">
+      <Configuration>2026R</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="2026D|x64">
+      <Configuration>2026D</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>	
+    <!--ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Release|x64">
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
-    </ProjectConfiguration>
+    </ProjectConfiguration-->
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ArxAppType>[!output PRJ_TYPE_APP]</ArxAppType>
@@ -18,19 +146,34 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <CharacterSet>Unicode</CharacterSet>
+
     <CLRSupport>[!output ARX_CLR_SUPPORT]</CLRSupport>
+	<CLRSupport Condition="($([System.String]::Copy('$(Configuration)').StartsWith('2025')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2026'))) and '$(CLRSupport)' == 'true'">NetCore</CLRSupport>	
     <UseOfMfc>[!output ARX_MFC_SUPPORT]</UseOfMfc>
-    <!-- <UseOfAtl>[!output ARX_ATL_SUPPORT]</UseOfAtl> -->
-    <PlatformToolset>v143</PlatformToolset>
+    <UseOfAtl>[!output ARX_ATL_SUPPORT]</UseOfAtl>
+    <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <!--Except for 2004-2006,CharacterSet use Unicode  -->
+    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2004')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2005')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2006'))">MultiByte</CharacterSet>
+
+    <!--Set the platform toolset (fix syntax) based on the configuration name prefix before importing micromicrosoft.Cpp.props-->
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2004')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2005')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2006'))">v70</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2007')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2008')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2009'))">v80</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2010')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2011')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2012'))">v90</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2013')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2014'))">v100</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2015')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2016'))">v110</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2017')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2018'))">v140</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2019')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2020'))">v141</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2021')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2022')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2023'))">v142</PlatformToolset>
+    <PlatformToolset Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2024')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2025')) Or $([System.String]::Copy('$(Configuration)').StartsWith('2026'))">v143</PlatformToolset>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)'=='Debug' or $(Configuration.EndsWith('D'))" Label="Configuration">
     <UseDebugLibraries>true</UseDebugLibraries>
     <WholeProgramOptimization>false</WholeProgramOptimization>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)'=='Release' or $(Configuration.EndsWith('R'))" Label="Configuration">
     <UseDebugLibraries>false</UseDebugLibraries>
-    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <WholeProgramOptimization Condition="'$(CLRSupport)'=='false'">true</WholeProgramOptimization>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup Label="Globals">
@@ -45,11 +188,20 @@
   </ImportGroup>
   <ImportGroup Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
-    <Import Project="Autodesk.arx-2026.props" />
+    <Import Project="Autodesk.arx-all.props" />
   </ImportGroup>
-  <PropertyGroup Label="Configuration">
+  <!--All code used to set up PlatformToolset based on ArxSDKPlatform here has been completely deleted-->
+  <!--PropertyGroup Label="Configuration">
     <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v143'">v143</PlatformToolset>
-  </PropertyGroup>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v142'">v142</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v141'">v141</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v140'">v140</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v110'">v110</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v100'">v100</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v90'">v90</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v80'">v80</PlatformToolset>
+    <PlatformToolset Condition="'$(ArxSDKPlatform)'=='v70'">v70</PlatformToolset>
+  </PropertyGroup-->
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup />
   <ItemDefinitionGroup>
@@ -57,11 +209,18 @@
       <PreprocessorDefinitions Condition="'$(Platform)'=='x64'">_WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(UseOfMfc)'=='Dynamic'">_AFXEXT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <!-- Added to avoid Narrow conversion warnings introduced in VS2015 /Wv:xx[.yy[.zzzzz],  is CL version -->
-      <AdditionalOptions>/Wv:17.00.61030 %(AdditionalOptions)</AdditionalOptions>
+      <!--AdditionalOptions>/Wv:17.00.61030 %(AdditionalOptions)</AdditionalOptions-->
+	  <TreatWarningAsError>false</TreatWarningAsError>
+      <SmallerTypeCheck>false</SmallerTypeCheck>
     </ClCompile>
     <Link>
+      <ImportLibrary>$(OutDir)$(TargetName).lib</ImportLibrary>
     </Link>
   </ItemDefinitionGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

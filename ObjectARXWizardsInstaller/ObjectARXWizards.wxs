@@ -17,7 +17,7 @@
 		Codepage="1252" 
 		Language="1033" 
 		Manufacturer="Autodesk" 
-		Name="ObjectARX 2026 Wizards" 
+		Name="ObjectARX 2006-2026 Wizards" 
 		UpgradeCode="$(var.UpgradeCode)" 
 		Version="$(var.ProductVersion)"
 	>

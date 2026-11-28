@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current"
+	xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<!-- http://msdn.microsoft.com/en-us/library/ms171458.aspx -->
+	<PropertyGroup>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2026'))">26.0</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2025'))">25.0</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2024'))">24.3</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2023'))">24.2</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2022'))">24.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2021'))">24.0</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2020'))">23.1.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2019'))">23.0.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2018'))">22.0.0.1</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2017'))">21.0.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2016'))">20.1.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2015'))">20.0.0.1</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2014'))">19.1.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2013'))">19.0.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2012'))">18.2.0.1</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2011'))">18.1.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2010'))">18.0.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2009'))">17.2.0.1</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2008'))">17.1.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2007'))">17.0.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2006'))">16.2.0.1</_ProjectFileVersion>
+        <_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2005'))">16.1.0.1</_ProjectFileVersion>
+		<_ProjectFileVersion Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2004'))">16.0.0.1</_ProjectFileVersion>
+		<_PropertySheetDisplayName>ObjectARX</_PropertySheetDisplayName>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2004'))">D:\ObjectARX 2004</ArxSdkDir>
+	    <ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2005'))">D:\ObjectARX 2005</ArxSdkDir>
+	    <ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2006'))">D:\ObjectARX 2006</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2007'))">D:\ObjectARX 2007</ArxSdkDir>
+        <ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2008'))">D:\ObjectARX 2008</ArxSdkDir>
+        <ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2009'))">D:\ObjectARX 2009</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2010'))">D:\ObjectARX 2010</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2011'))">D:\ObjectARX 2011</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2012'))">D:\ObjectARX 2012</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2013'))">D:\ObjectARX 2013</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2014'))">D:\ObjectARX 2014</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2015'))">D:\ObjectARX 2015</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2016'))">D:\ObjectARX 2016</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2017'))">D:\ObjectARX 2017</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2018'))">D:\ObjectARX 2018</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2019'))">D:\ObjectARX 2019</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2020'))">D:\ObjectARX 2020</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2021'))">D:\ObjectARX 2021</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2022'))">D:\ObjectARX 2022</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2023'))">D:\ObjectARX 2023</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2024'))">D:\ObjectARX 2024</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2025'))">D:\ObjectARX 2025</ArxSdkDir>
+		<ArxSdkDir Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2026'))">D:\ObjectARX 2026</ArxSdkDir>
+        <!--Extract the year based on ArxSdkDir to debug the AcadDir path-->
+		<AcadYear>$([System.Text.RegularExpressions.Regex]::Match('$(ArxSdkDir)', '\d{4}').Value)</AcadYear>
+		<AcadDir Condition="'$(Platform)'=='x64'">C:\Program Files\Autodesk\AutoCAD $(AcadYear)\</AcadDir>
+		<AcadDir Condition="'$(Platform)'=='Win32'">C:\Program Files (x86)\Autodesk\AutoCAD $(AcadYear)\</AcadDir>
+
+		<AcadExe Condition="( '$(ArxAppType)' == 'dbx' Or '$(ArxAppType)' == 'dbxnet' Or '$(ArxAppType)' == 'arx' Or '$(ArxAppType)' == 'arxnet' )">acad.exe</AcadExe>
+		<AcadExe Condition="( '$(ArxAppType)' == 'crx' Or '$(ArxAppType)' == 'crxnet' )">accoreconsole.exe</AcadExe>
+		<ArxSdkIncs Condition="'$(Platform)'=='Win32'">$(ArxSdkDir)\inc;$(ArxSdkDir)\inc-win32</ArxSdkIncs>
+		<ArxSdkIncs Condition="'$(Platform)'=='x64'">$(ArxSdkDir)\inc;$(ArxSdkDir)\inc-x64</ArxSdkIncs>
+		<ArxHlrIncs>$(ArxSdkDir)\utils\HlrApi\inc</ArxHlrIncs>
+		<ArxAmodelerIncs>$(ArxSdkDir)\utils\amodeler\inc</ArxAmodelerIncs>
+		<ArxBrepIncs>$(ArxSdkDir)\utils\brep\inc</ArxBrepIncs>
+		<ArxAtilIncs>$(ArxSdkDir)\utils\Atil\Inc</ArxAtilIncs>
+		<ArxSdkLibs Condition="'$(Platform)'=='Win32'">$(ArxSdkDir)\lib;$(ArxSdkDir)\lib-win32</ArxSdkLibs>
+		<ArxSdkLibs Condition="'$(Platform)'=='x64'">$(ArxSdkDir)\lib-x64</ArxSdkLibs>
+		<ArxHlrLibs Condition="'$(Platform)'=='Win32'">$(ArxSdkDir)\utils\HlrApi\lib;$(ArxSdkDir)\utils\HlrApi\lib-$(Platform)</ArxHlrLibs>
+		<ArxHlrLibs Condition="'$(Platform)'=='x64'">$(ArxSdkDir)\utils\HlrApi\lib-$(Platform)</ArxHlrLibs>		
+		<ArxAmodelerLibs Condition="'$(Platform)'=='Win32'">$(ArxSdkDir)\utils\amodeler\lib;$(ArxSdkDir)\utils\amodeler\lib-$(Platform)</ArxAmodelerLibs>
+		<ArxAmodelerLibs Condition="'$(Platform)'=='x64'">$(ArxSdkDir)\utils\amodeler\lib-$(Platform)</ArxAmodelerLibs>
+		<ArxBrepLibs Condition="'$(Platform)'=='Win32'">$(ArxSdkDir)\utils\brep\lib;$(ArxSdkDir)\utils\brep\lib-$(Platform)</ArxBrepLibs>
+		<ArxBrepLibs Condition="'$(Platform)'=='x64'">$(ArxSdkDir)\utils\brep\lib-$(Platform)</ArxBrepLibs>		
+		<ArxAtilLibs Condition="'$(Platform)'=='Win32'">$(ArxSdkDir)\utils\Atil\Lib;$(ArxSdkDir)\utils\Atil\Lib-$(Platform)</ArxAtilLibs>
+		<ArxAtilLibs Condition="'$(Platform)'=='x64'">$(ArxSdkDir)\utils\Atil\Lib-$(Platform)</ArxAtilLibs>		
+
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2026'))">26.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2025'))">25.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2024'))">24.3</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2023'))">24.2</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2022'))">24.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2021'))">24.0</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2020'))">23.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2019'))">23.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2018'))">22.0</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2017'))">21.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2016'))">20.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2015'))">20.0</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2014'))">19.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2013'))">19.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2012'))">18.2</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2011'))">18.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2010'))">18.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2009'))">17.2</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2008'))">17.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2007'))">17.0</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2006'))">16.2</ArxSDKVersion>
+        <ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2005'))">16.1</ArxSDKVersion>
+		<ArxSDKVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2004'))">16.0</ArxSDKVersion>
+
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2026')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2025')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2024'))">v143</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2023')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2022')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2021'))">v142</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2020')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2019'))">v141</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2018')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2017'))">v140</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2016')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2015'))">v110</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2014')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2013'))">v100</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2012')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2011')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2010'))">v90</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2009')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2008')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2007'))">v80</ArxSDKPlatform>
+		<ArxSDKPlatform Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2006')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2005')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2004'))">v70</ArxSDKPlatform>
+	</PropertyGroup>
+
+	<ImportGroup Label="PropertySheets">
+		<Import Condition="( '$(ArxAppType)' == 'dbx' Or '$(ArxAppType)' == 'dbxnet' ) And Exists('$(ArxSdkDir)\inc\dbx.props')" Project="$(ArxSdkDir)\inc\dbx.props" />
+		<Import Condition="( '$(ArxAppType)' == 'crx' Or '$(ArxAppType)' == 'crxnet' ) And Exists('crx.props')" Project="crx.props" />
+		<Import Condition="( '$(ArxAppType)' == 'arx' Or '$(ArxAppType)' == 'arxnet' ) And Exists('$(ArxSdkDir)\inc\arx.props')" Project="$(ArxSdkDir)\inc\arx.props" />
+		<Import Condition="( '$(Configuration)' == 'Release' Or $(Configuration.EndsWith('R')) ) And Exists('$(ArxSdkDir)\inc\rxsdk_Releasecfg.props')" Project="$(ArxSdkDir)\inc\rxsdk_Releasecfg.props" />
+		<Import Condition="( '$(Configuration)' == 'Debug' Or $(Configuration.EndsWith('D')) ) And Exists('$(ArxSdkDir)\inc\rxsdk_Debugcfg.props')" Project="$(ArxSdkDir)\inc\rxsdk_Debugcfg.props" />
+		<!--Before ObjectARX 2012, rxsdk_Releasecfg.props and rxsdk_Debugcfg.props files were not available, These two files have been added to the project file directory-->
+		<Import Condition="( '$(Configuration)' == 'Release' Or $(Configuration.EndsWith('R')) ) And !(Exists('$(ArxSdkDir)\inc\rxsdk_Releasecfg.props')) And Exists('rxsdk_Releasecfg.props')" Project="rxsdk_Releasecfg.props" />
+		<Import Condition="( '$(Configuration)' == 'Debug' Or $(Configuration.EndsWith('D')) ) And !(Exists('$(ArxSdkDir)\inc\rxsdk_Debugcfg.props')) And Exists('rxsdk_Debugcfg.props')" Project="rxsdk_Debugcfg.props" />
+		<Import Condition="( '$(ArxAppType)' == 'dbxnet' Or '$(ArxAppType)' == 'crxnet' Or '$(ArxAppType)' == 'arxnet' ) And Exists('Autodesk.arx-all-net.props')" Project="Autodesk.arx-all-net.props" />
+	</ImportGroup>
+
+	<PropertyGroup>
+		<!-- ExecutablePath>$(ExecutablePath)</ExecutablePath -->
+		<IncludePath>$(ArxSdkIncs);$(ArxHlrIncs);$(ArxAmodelerIncs);$(ArxBrepIncs);$(ArxAtilIncs);$(IncludePath)</IncludePath>
+		<ReferencePath>$(ArxSdkIncs);$(ReferencePath)</ReferencePath>
+		<LibraryPath>$(ArxSdkLibs);$(ArxHlrLibs);$(ArxAmodelerLibs);$(ArxBrepLibs);$(ArxAtilLibs);$(LibraryPath)</LibraryPath>
+		<!-- SourcePath>$(SourcePath)</SourcePath -->
+		<!-- ExcludePath>$(ExcludePath)</ExcludePath -->
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<TargetExt Condition="'$(ArxAppType)'=='arx'">.arx</TargetExt>
+		<TargetExt Condition="'$(ArxAppType)'=='dbx'">.dbx</TargetExt>
+		<TargetExt Condition="'$(ArxAppType)'=='crx'">.crx</TargetExt>		
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<!-- Local Windows debugger -->
+		<LocalDebuggerDebuggerType>Auto</LocalDebuggerDebuggerType>
+		<!-- LocalDebuggerCommand is defined into an empty $(TargetPath) for the property page, it is later redefined to its proper value. -->
+		<LocalDebuggerCommand>$(AcadDir)$(AcadExe)</LocalDebuggerCommand>
+		<LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+	</PropertyGroup>
+
+	<ItemDefinitionGroup>
+		<Midl>
+			<AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+			<TypeLibraryName>$(IntDir)$(TargetName).tlb</TypeLibraryName>
+			<HeaderFileName>%(Filename)_i.h</HeaderFileName>
+			<InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+		</Midl>
+		<ClCompile>
+			<PreprocessorDefinitions Condition="( '$(ArxAppType)' == 'dbx' Or '$(ArxAppType)' == 'dbxnet' )">_DBXAPP;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+			<PreprocessorDefinitions Condition="( '$(ArxAppType)' == 'crx' Or '$(ArxAppType)' == 'crxnet' )">_CRXAPP;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+			<PreprocessorDefinitions Condition="( '$(ArxAppType)' == 'arx' Or '$(ArxAppType)' == 'arxnet' )">_ACRXAPP;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+			<AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+			<AdditionalUsingDirectories>$(ArxSdkDir)\inc-$(Platform);%(AdditionalUsingDirectories)</AdditionalUsingDirectories>
+			<!--The modified template Stdafx.h uses two macros, CADVER2017 and CADVER2024-->
+			<PreprocessorDefinitions Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2017'))">_CADVER2017;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+			<PreprocessorDefinitions Condition="$([System.String]::Copy('$(Configuration)').StartsWith('2024'))">_CADVER2024;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+		</ClCompile>
+		<ResourceCompile>
+			<PreprocessorDefinitions>_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+			<AdditionalIncludeDirectories>$(IntDir)</AdditionalIncludeDirectories>
+		</ResourceCompile>
+		<Link>
+			<AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+			<AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+			<TargetMachine Condition="'$(Platform)'=='Win32'">MachineX86</TargetMachine>
+			<TargetMachine Condition="'$(Platform)'=='x64'">MachineX64</TargetMachine>
+		</Link>
+	</ItemDefinitionGroup>
+
+	<!--Verify the target in the compilation environment, and add toolset SDK consistency check-->
+	<Target Name="ValidateArxWizardEnv" BeforeTargets="PrepareForBuild">
+		<Error Condition="!Exists('$(ArxSdkDir)')"
+			   Text="[ObjectARX] SDK directory does not exist ArxSdkDir=$(ArxSdkDir)，Please confirm the SDK path。"/>
+		<Error Condition="'$(ArxAppType)' == ''"
+			   Text="[ObjectARX] ArxAppType is empty，virtual value arx / dbx / crx / arxnet / dbxnet / crxnet"/>
+		<Error Condition="'$(PlatformToolset)'!='$(ArxSDKPlatform)' And '$(ArxSDKPlatform)'!=''"
+			   Text="[ObjectARX] The configuration does not match the SDK！current PlatformToolset=$(PlatformToolset)，SDK require ArxSDKPlatform=$(ArxSDKPlatform)。Check whether the configuration name corresponds to ArxSdkDir。"/>
+	</Target>
+</Project>

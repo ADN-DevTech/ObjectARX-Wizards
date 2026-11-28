@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current"
+    xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <!-- http://msdn.microsoft.com/en-us/library/ms171458.aspx -->
+	<!-- A full set of duplicate _ProjectFileVersion has been removed, and the definitions in Autodesk.arx-all.props are reused -->
+    <PropertyGroup>
+        <_PropertySheetDisplayName>ObjectARX .Net</_PropertySheetDisplayName>
+        <TargetExt>.dll</TargetExt>
+    </PropertyGroup>
+    <ImportGroup Label="PropertySheets">
+    </ImportGroup>
+    <PropertyGroup Label="Globals">
+ <!--  For AutoCAD , development requirement -->
+        <TargetFramework Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2025')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2026'))">net8.0</TargetFramework>
+        <TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2024')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2023')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2022')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2021'))">v4.8</TargetFrameworkVersion>
+        <TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2020')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2019'))">v4.7</TargetFrameworkVersion>
+        <TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2018')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2017'))">v4.6</TargetFrameworkVersion>
+		<TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2016')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2015'))">v4.5</TargetFrameworkVersion>
+		<TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2014')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2013'))">v4.0</TargetFrameworkVersion>
+		<TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2012')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2011')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2010'))">v3.5</TargetFrameworkVersion>
+		<TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2009'))">v3.0</TargetFrameworkVersion>
+		<TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2008')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2007'))">v2.0</TargetFrameworkVersion>
+		<TargetFrameworkVersion Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2004')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2005')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2006'))">v1.1</TargetFrameworkVersion>
+		<RootNamespace>$(TargetName)</RootNamespace>
+    </PropertyGroup>
+    <PropertyGroup>
+        <ReferencePath>$(ArxSdkIncs);$(ReferencePath)</ReferencePath>
+    </PropertyGroup>
+    <ItemGroup Condition="$([System.String]::Copy('$(ArxSdkDir)').Contains('2025')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2026'))">
+        <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    </ItemGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <ExceptionHandling>Async</ExceptionHandling>
+            <CompileAsManaged Condition="!($([System.String]::Copy('$(ArxSdkDir)').Contains('2025')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2026')))">true</CompileAsManaged>
+            <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+            <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+            <MinimalRebuild></MinimalRebuild>
+            <!-- To defeat the arx.props -->
+            <SmallerTypeCheck>false</SmallerTypeCheck>
+        </ClCompile>
+        <Link>
+            <FixedBaseAddress>false</FixedBaseAddress>
+            <AssemblyDebug Condition="'$(UseDebugLibraries)'=='true'">true</AssemblyDebug>
+        </Link>
+    </ItemDefinitionGroup>
+
+    <ItemGroup Condition="!($([System.String]::Copy('$(ArxSdkDir)').Contains('2025')) Or $([System.String]::Copy('$(ArxSdkDir)').Contains('2026')))">
+	<Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    </ItemGroup>
+</Project>

@@ -90,7 +90,11 @@ function OnFinish (selProj, selObj) {
 		//----- Add CPP
 		RenderAddTemplate (wizard, "dynprop.cpp", strImplFile, selObj, false) ;
 		oCM.CommitTransaction () ;
-		oCM.Classes.Find (strClassName).StartPoint.TryToShow (vsPaneShowTop) ;
+		//oCM.Classes.Find (strClassName).StartPoint.TryToShow (vsPaneShowTop) ;
+		//Added protection so that the class is only located when it is found
+		var oGeneratedClass = oCM.Classes.Find(strClassName);
+		if (oGeneratedClass)
+			oGeneratedClass.StartPoint.TryToShow (vsPaneShowTop);		
 	} catch ( e ) {
 		if ( oCM )
 			oCM.AbortTransaction () ;
