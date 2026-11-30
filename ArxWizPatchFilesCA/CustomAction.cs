@@ -7,7 +7,7 @@ using System.IO;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using System.Xml
+using System.Xml;
 
 //Custom Action changed by Madhukar Moogala ADN Devtech
 

@@ -6,9 +6,12 @@
 			<File Id="_40710A89F7F94DB2AA13FB5F2A201C82" Name="rxsdk_common.props" Vital="yes" DiskId="1" Source="..\_Installs\rxsdk_common.props" />
 			<File Id="_AEB19F421DAF4198A890D52FD5219690" Name="crx.props" Vital="yes" DiskId="1" Source="..\_Installs\crx.props" />
 			<!--TOCHANGE-->
-			<File Id="_282302ED25AB4831A7408AD254ADB976" Name="Autodesk.arx-2026.props" Vital="yes" DiskId="1" Source="..\_Installs\Autodesk.arx-2026.props"/>
-			<File Id="_EDFFAE5F321444FB97061F3D5C783160" Name="Autodesk.arx-2026-net.props" Vital="yes" DiskId="1" Source="..\_Installs\Autodesk.arx-2026-net.props"/>
+			<File Id="_282302ED25AB4831A7408AD254ADB976" Name="Autodesk.arx-all.props" Vital="yes" DiskId="1" Source="..\_Installs\Autodesk.arx-all.props"/>
+			<File Id="_EDFFAE5F321444FB97061F3D5C783160" Name="Autodesk.arx-all-net.props" Vital="yes" DiskId="1" Source="..\_Installs\Autodesk.arx-all-net.props"/>
 			<!--TOCHANGE-->
+			<!--Before ObjectARX 2012, the following two files were not available, so add them-->
+			<File Id="_rxsdk_debugcfg_props" Name="rxsdk_debugcfg.props" Vital="yes" DiskId="1" Source="..\_Installs\rxsdk_debugcfg.props"/>
+			<File Id="_rxsdk_releasecfg_props" Name="rxsdk_releasecfg.props" Vital="yes" DiskId="1" Source="..\_Installs\rxsdk_releasecfg.props"/>			
 		</Component>
 		<!-- ArxWizCommon -->
 		<Directory Id="D__F5D99E2E7DD44E308B16EEFFB8AA2760" Name="ArxWizCommon">
@@ -56,8 +59,8 @@
 						<File Id="_DB76CADAEB064776AE0C01754B50EB2C" Name="Templates.inf" Vital="yes" DiskId="1" />
 						<File Id="_1F64FFC27F5346819231EED4E92148B6" Name="x64win32.vcxproj" Vital="yes" DiskId="1" />
 						<!--TOCHANGE-->
-						<File Id="_74010FE82AA242CB9D74FA2CDE580853" Name="Autodesk.arx-2026.props" Vital="yes" DiskId="1" Source="..\ArxAppWiz\Templates\1033\Autodesk.arx-2026.props" />
-						<File Id="_2CB33E78959E438D923E6A38C414E7B0" Name="Autodesk.arx-2026-net.props" Vital="yes" DiskId="1" Source="..\ArxAppWiz\Templates\1033\Autodesk.arx-2026-net.props" />
+						<File Id="_74010FE82AA242CB9D74FA2CDE580853" Name="Autodesk.arx-all.props" Vital="yes" DiskId="1" Source="..\ArxAppWiz\Templates\1033\Autodesk.arx-all.props" />
+						<File Id="_2CB33E78959E438D923E6A38C414E7B0" Name="Autodesk.arx-all-net.props" Vital="yes" DiskId="1" Source="..\ArxAppWiz\Templates\1033\Autodesk.arx-all-net.props" />
 						<!--TOCHANGE-->
 						<File Id="_84C6F8A1775C47EAABB0AACDCEF7D3D4" Name="crx.props" Vital="yes" DiskId="1" />
 						<File Id="_AB09DEDB791F4FFFBEF8BA410A416D29" Name="acrxEntryPoint.cpp" Vital="yes" DiskId="1" />
@@ -465,15 +468,17 @@
 		</Directory>
 
 		<!-- ObjectARX -->
-		<Directory Id="ARXPATH">
-			<Directory Id="D__573C8AF8D15B4114B7BF7F056D74ED13" Name="inc">
-				<Component Id="C__3CB44E97F42E46E887E1610C0898A33F" Guid="{A486B74C-A95D-4B75-91EF-3B3141044A87}" Permanent="yes" KeyPath="yes">
-					<File Id="_3CB44E97F42E46E887E1610C0898A33F" Name="rxsdk_common.props" Vital="yes" DiskId="1" Source="..\_Installs\rxsdk_common.props" />
-					<File Id="_6B5A09110102454B841E6D746D2BD1FD" Name="crx.props" Vital="yes" DiskId="1" Source="..\_Installs\crx.props" />
-					<File Id="_848601E0FB77432AB8747350CD7AA9E4" Name="arxEntryPoint.h" Vital="yes" DiskId="1" Source="..\_Installs\arxEntryPoint.h"/>
-				</Component>
+		<!--Directory Id="ARXPATH">
+			<Directory Id="D_ObjectARX2026" Name="ObjectARX 2026">
+				<Directory Id="D__573C8AF8D15B4114B7BF7F056D74ED13" Name="inc">
+					<Component Id="C__3CB44E97F42E46E887E1610C0898A33F" Guid="{A486B74C-A95D-4B75-91EF-3B3141044A87}" Permanent="yes" KeyPath="yes">
+						<File Id="_3CB44E97F42E46E887E1610C0898A33F" Name="rxsdk_common.props" Vital="yes" DiskId="1" Source="..\_Installs\rxsdk_common.props" />
+						<File Id="_6B5A09110102454B841E6D746D2BD1FD" Name="crx.props" Vital="yes" DiskId="1" Source="..\_Installs\crx.props" />
+						<File Id="_848601E0FB77432AB8747350CD7AA9E4" Name="arxEntryPoint.h" Vital="yes" DiskId="1" Source="..\_Installs\arxEntryPoint.h"/>
+					</Component>
+				</Directory>		
 			</Directory>
-		</Directory>
+		</Directory-->
 
 		<!-- Visual Studio 2022 -->
 		<Directory Id="VS2022_ROOT_FOLDER">
@@ -498,20 +503,20 @@
 							<Directory Id="D__1DAFA0EE56B8404F846FB8EEB0EE9335" Name="ObjectARX">
 								<Component Id="C__126D0E77114A47DB8812539796A8FFFC" Guid="{76E4CB97-74BA-4041-B231-F94973D91D4A}" KeyPath="yes">
 									<Condition><![CDATA[VS2022_ROOT_FOLDER <> TARGETDIR]]></Condition>
-									<File Id="_F7DE1D6EEEBB4798AFB48B156A1F8B0A" Name="ArxAtlWizComWrapper.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxAtlWizComWrapper.ico" />
-									<File Id="_2E32B71BA98F4DEC805521BFFF31DF9E" Name="ArxAtlWizComWrapper.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxAtlWizComWrapper.vsz" />
-									<File Id="_7929ED8ED7FE4210B9EC47A457C983D5" Name="ArxAtlWizDynProp.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxAtlWizDynProp.ico" />
-									<File Id="_EB2A71EB9B254C10B84DE59428BF378E" Name="ArxAtlWizDynProp.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxAtlWizDynProp.vsz" />
-									<File Id="_9E821712BE6353E388927D6571DF69EF" Name="ArxWizCustomObject.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizCustomObject.ico" />
-									<File Id="_D389B4C73C4646E1AEEFB918C9A0009B" Name="ArxWizCustomObject.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizCustomObject.vsz" />
-									<File Id="_BF0602B410B8461BAFB9CD00794AD30A" Name="ArxWizJig.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizJig.ico" />
-									<File Id="_126D0E77124B47DB8812539796A8FFFC" Name="ArxWizJig.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizJig.vsz" />
-									<File Id="_FA15D0D9C9EA21BC8120F7AF02BFF912" Name="ArxWizMFCSupport.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizMFCSupport.ico" />
-									<File Id="_65970F6E622A4BE4968118ECB6B634C6" Name="ArxWizMFCSupport.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizMFCSupport.vsz" />
-									<File Id="_87B0D50A29823C80AF084C48D617EFC5" Name="ArxWizNETWrapper.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizNETWrapper.ico" />
-									<File Id="_662760DEA2C451718060433C49AA98E2" Name="ArxWizNETWrapper.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizNETWrapper.vsz" />
-									<File Id="_B2027CB25B623F37AAB7CA5CD54C30EE" Name="ArxWizReactors.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizReactors.ico" />
-									<File Id="_8A76692FB2E656409C2348A0E4F9F8DA" Name="ArxWizReactors.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX2026\ArxWizReactors.vsz" />
+									<File Id="_F7DE1D6EEEBB4798AFB48B156A1F8B0A" Name="ArxAtlWizComWrapper.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxAtlWizComWrapper.ico" />
+									<File Id="_2E32B71BA98F4DEC805521BFFF31DF9E" Name="ArxAtlWizComWrapper.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxAtlWizComWrapper.vsz" />
+									<File Id="_7929ED8ED7FE4210B9EC47A457C983D5" Name="ArxAtlWizDynProp.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxAtlWizDynProp.ico" />
+									<File Id="_EB2A71EB9B254C10B84DE59428BF378E" Name="ArxAtlWizDynProp.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxAtlWizDynProp.vsz" />
+									<File Id="_9E821712BE6353E388927D6571DF69EF" Name="ArxWizCustomObject.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizCustomObject.ico" />
+									<File Id="_D389B4C73C4646E1AEEFB918C9A0009B" Name="ArxWizCustomObject.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizCustomObject.vsz" />
+									<File Id="_BF0602B410B8461BAFB9CD00794AD30A" Name="ArxWizJig.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizJig.ico" />
+									<File Id="_126D0E77124B47DB8812539796A8FFFC" Name="ArxWizJig.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizJig.vsz" />
+									<File Id="_FA15D0D9C9EA21BC8120F7AF02BFF912" Name="ArxWizMFCSupport.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizMFCSupport.ico" />
+									<File Id="_65970F6E622A4BE4968118ECB6B634C6" Name="ArxWizMFCSupport.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizMFCSupport.vsz" />
+									<File Id="_87B0D50A29823C80AF084C48D617EFC5" Name="ArxWizNETWrapper.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizNETWrapper.ico" />
+									<File Id="_662760DEA2C451718060433C49AA98E2" Name="ArxWizNETWrapper.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizNETWrapper.vsz" />
+									<File Id="_B2027CB25B623F37AAB7CA5CD54C30EE" Name="ArxWizReactors.ico" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizReactors.ico" />
+									<File Id="_8A76692FB2E656409C2348A0E4F9F8DA" Name="ArxWizReactors.vsz" Vital="yes" DiskId="1" Source="..\_Installs\VC\VCAddClass\ObjectARX\ArxWizReactors.vsz" />
 								</Component>
 							</Directory>
 						</Directory>

@@ -306,18 +306,26 @@
                 </Control>
                 <Control Id="RDSLabel" Type="Text" X="18" Y="108" Width="348" Height="12" Text="{\VSI_MS_Sans_Serif13.0_0_0}Enter your prefered default RDS symbol:" TabSkip="no" />
                 <Control Id="RDSEdit" Type="Edit" X="18" Y="120" Width="348" Height="18" Property="RDS" Text="{\VSI_MS_Sans_Serif13.0_0_0}" TabSkip="no" Sunken="yes" />
-                <Control Id="ArxLabel" Type="Text" X="18" Y="180" Width="348" Height="12" Text="{\VSI_MS_Sans_Serif13.0_0_0}ObjectARX SDK location:" TabSkip="no" />
-                <Control Id="ArxEdit" Type="PathEdit" X="18" Y="192" Width="252" Height="18" Property="ARXPATH" Text="{\VSI_MS_Sans_Serif13.0_0_0}MsiPathEdit" TabSkip="no" Sunken="yes" />
-                <Control Id="BrowseArx" Type="PushButton" X="275" Y="192" Width="90" Height="18" Text="{\VSI_MS_Sans_Serif13.0_0_0}Bro&amp;wse..." TabSkip="no">
+                <Control Id="ArxLabel" Type="Text" X="18" Y="150" Width="348" Height="12" Text="{\VSI_MS_Sans_Serif13.0_0_0}Parent directory of ObjectARX SDK:" TabSkip="no" />
+                <Control Id="ArxEdit" Type="PathEdit" X="18" Y="162" Width="252" Height="18" Property="ARXPATH" Text="{\VSI_MS_Sans_Serif13.0_0_0}MsiPathEdit" TabSkip="no" Sunken="yes" />
+                <Control Id="BrowseArx" Type="PushButton" X="275" Y="162" Width="90" Height="18" Text="{\VSI_MS_Sans_Serif13.0_0_0}Bro&amp;wse..." TabSkip="no">
                     <Publish Property="SelectFolderDialog_Property" Value="ARXPATH">1</Publish>
                     <Publish Event="SpawnDialog" Value="SelectFolderDialog">1</Publish>
                 </Control>
-                <Control Id="AcadLabel" Type="Text" X="18" Y="216" Width="348" Height="12" Text="{\VSI_MS_Sans_Serif13.0_0_0}AutoCAD location:" TabSkip="no" />
-                <Control Id="AcadEdit" Type="PathEdit" X="18" Y="228" Width="252" Height="18" Property="ACAD" Text="{\VSI_MS_Sans_Serif13.0_0_0}MsiPathEdit" TabSkip="no" Sunken="yes" />
-                <Control Id="BrowseAcad" Type="PushButton" X="275" Y="228" Width="90" Height="18" Text="{\VSI_MS_Sans_Serif13.0_0_0}B&amp;rowse..." TabSkip="no">
-                    <Publish Property="SelectFolderDialog_Property" Value="ACAD">1</Publish>
+                <Control Id="AcadLabel" Type="Text" X="18" Y="186" Width="348" Height="12" Text="{\VSI_MS_Sans_Serif13.0_0_0}AutoCAD(x64) location:" TabSkip="no" />
+                <Control Id="AcadEdit" Type="PathEdit" X="18" Y="198" Width="252" Height="18" Property="ACAD64" Text="{\VSI_MS_Sans_Serif13.0_0_0}MsiPathEdit" TabSkip="no" Sunken="yes" />
+                <Control Id="BrowseAcad" Type="PushButton" X="275" Y="198" Width="90" Height="18" Text="{\VSI_MS_Sans_Serif13.0_0_0}B&amp;rowse..." TabSkip="no">
+                    <Publish Property="SelectFolderDialog_Property" Value="ACAD64">1</Publish>
                     <Publish Event="SpawnDialog" Value="SelectFolderDialog">1</Publish>
                 </Control>
+
+			<Control Id="Acad1Label" Type="Text" X="18" Y="222" Width="348" Height="12" Text="{\VSI_MS_Sans_Serif13.0_0_0}AutoCAD(x86) location:" TabSkip="no" />
+			<Control Id="AcadEdit1" Type="PathEdit" X="18" Y="234" Width="252" Height="18" Property="ACAD32" Text="{\VSI_MS_Sans_Serif13.0_0_0}MsiPathEdit" TabSkip="no" Sunken="yes" />
+			<Control Id="BrowseAcad1" Type="PushButton" X="275" Y="234" Width="90" Height="18" Text="{\VSI_MS_Sans_Serif13.0_0_0}B&amp;rowse..." TabSkip="no">
+				<Publish Property="SelectFolderDialog_Property" Value="ACAD32">1</Publish>
+				<Publish Event="SpawnDialog" Value="SelectFolderDialog">1</Publish>
+			</Control>
+			
                 <Control Id="CancelButton" Type="PushButton" X="156" Y="261" Width="66" Height="18" Text="{\VSI_MS_Sans_Serif13.0_0_0}Cancel" TabSkip="no" Cancel="yes">
                     <Publish Event="SpawnDialog" Value="Cancel" />
                 </Control>

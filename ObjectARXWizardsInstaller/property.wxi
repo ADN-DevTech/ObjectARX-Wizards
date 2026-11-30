@@ -14,15 +14,16 @@
 
     <CustomAction Id="CA_TARGETDIR" Property="TARGETDIR" Value="[ProgramFilesFolder][Manufacturer]\[ProductName]" Execute="firstSequence" />
     <Property Id="ARXPATH" Value="C:\ObjectARX"/>
-    <Property Id="RDS" Value="TST"/>
-    <Property Id="ACAD" Value="C:\Program Files\Autodesk\AutoCAD 2026\">
+	<!--Property Id="RDS" Value="TST"/-->
+    <Property Id="ACAD64" Value="C:\Program Files\Autodesk\"/>
+	<Property Id="ACAD32" Value="C:\Program Files (x86)\Autodesk\">
 
         <!--Tip: To find out Install Registry path, launch accoreconsole of Target AutoCAD release.
       accoreconsole
       (vl-load-com)
       (vlax-product-key)
       -->
-        <RegistrySearch Id="__427D247C67494BD09B6055D05EEB4F8D" Root="HKLM" Key="SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9101\Install" Name="INSTALLDIR" Type="directory" />
+        <!--RegistrySearch Id="__427D247C67494BD09B6055D05EEB4F8D" Root="HKLM" Key="SOFTWARE\Autodesk\AutoCAD\R25.1\ACAD-9101\Install" Name="INSTALLDIR" Type="directory" /-->
     </Property>
 
     <!--VS 2022-->

@@ -55,7 +55,12 @@ function OnFinish (selProj, selObj) {
 
 		oCM.CommitTransaction () ;
 				
-		ShowTextPoint (oCM.Classes.Find (strClassName).StartPoint) ;
+		//ShowTextPoint (oCM.Classes.Find (strClassName).StartPoint) ;
+		// Added protection so that the class is only located when it is found
+		var oGeneratedClass = oCM.Classes.Find(strClassName);
+		if (oGeneratedClass)
+			ShowTextPoint(oGeneratedClass.StartPoint);
+		
 	} catch ( e ) {
 		if ( oCM )
 			oCM.AbortTransaction () ;

@@ -167,23 +167,71 @@
 //-----------------------------------------------------------------------------
 #include "DocData.h" //- Your document specific data class holder
 
-    //- Declare it as an extern here so that it becomes available in all modules
-    extern AcApDataManager<CDocData>
-        DocVars;
-
+//- Declare it as an extern here so that it becomes available in all modules
+extern AcApDataManager<CDocData> DocVars;
 [!endif]
     [!if !ATL_COM_SERVER]
     [!if DBX_COM_IMPORT]
 //-----------------------------------------------------------------------------
-#import "axdb25enu.tlb" raw_interfaces_only no_namespace
-
-    [!endif]
-    [!if ACAD_COM_IMPORT]
+#if _MSC_VER >= 1930 && _MSC_VER < 1950  // Visual Studio 2022
+#ifdef _CADVER2024
+#import "axdb24enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2024
+#else
+#import "axdb25enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2025-2026
+#endif
+#elif _MSC_VER >= 1920 && _MSC_VER < 1930   // Visual Studio 2019
+#import "axdb24enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2021-2023
+#elif _MSC_VER >= 1910 && _MSC_VER < 1920   // Visual Studio 2017
+#import "axdb23enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2019-2020
+#elif _MSC_VER >= 1900 && _MSC_VER < 1910   // Visual Studio 2015
+#ifdef _CADVER2017
+#import "axdb21enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2017
+#else
+#import "axdb22enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2018
+#endif
+#elif _MSC_VER >= 1700 && _MSC_VER < 1800   // Visual Studio 2012
+#import "axdb20enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2015-2016
+#elif _MSC_VER >= 1600 && _MSC_VER < 1700   // Visual Studio 2010
+#import "axdb19enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2013-2014
+#elif _MSC_VER >= 1500 && _MSC_VER < 1600   // Visual Studio 2008
+#import "axdb18enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2010-2012
+#elif _MSC_VER >= 1400 && _MSC_VER < 1500   // Visual Studio 2005
+#import "axdb17enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2007-2009
+#elif _MSC_VER >= 1300 && _MSC_VER < 1400   // Visual Studio 2002	
+#import "axdb16enu.tlb" raw_interfaces_only no_namespace		//AutoCAD 2004-2006
+#endif	
+[!endif]
+[!if ACAD_COM_IMPORT]
 //-----------------------------------------------------------------------------
+#if _MSC_VER >= 1930 && _MSC_VER < 1950  // Visual Studio 2022
+#ifdef _CADVER2024
+#import "acax24enu.tlb" raw_interfaces_only no_namespace
+#else
 #import "acax25enu.tlb" raw_interfaces_only no_namespace
-
-    [!endif]
-    [!endif]
+#endif
+#elif _MSC_VER >= 1920 && _MSC_VER < 1930   // Visual Studio 2019
+#import "acax24enu.tlb" raw_interfaces_only no_namespace
+#elif _MSC_VER >= 1910 && _MSC_VER < 1920   // Visual Studio 2017
+#import "acax23enu.tlb" raw_interfaces_only no_namespace
+#elif _MSC_VER >= 1900 && _MSC_VER < 1910   // Visual Studio 2015
+#ifdef _CADVER2017
+#import "acax21enu.tlb" raw_interfaces_only no_namespace
+#else
+#import "acax22enu.tlb" raw_interfaces_only no_namespace
+#endif
+#elif _MSC_VER >= 1700 && _MSC_VER < 1800   // Visual Studio 2012
+#import "acax20enu.tlb" raw_interfaces_only no_namespace
+#elif _MSC_VER >= 1600 && _MSC_VER < 1700   // Visual Studio 2010
+#import "acax19enu.tlb" raw_interfaces_only no_namespace
+#elif _MSC_VER >= 1500 && _MSC_VER < 1600   // Visual Studio 2008
+#import "acax18enu.tlb" raw_interfaces_only no_namespace
+#elif _MSC_VER >= 1400 && _MSC_VER < 1500   // Visual Studio 2005
+#import "acax17enu.tlb" raw_interfaces_only no_namespace
+#elif _MSC_VER >= 1300 && _MSC_VER < 1400   // Visual Studio 2002	
+#import "acax16enu.tlb" raw_interfaces_only no_namespace
+#endif
+[!endif]
+[!endif]
 #pragma pack(pop)
 
     [!if IMPL_DEBUG]

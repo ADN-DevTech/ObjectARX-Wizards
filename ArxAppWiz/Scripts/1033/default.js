@@ -37,7 +37,7 @@ function OnFinish(selProj, selObj) {
       if (bArxAppType) wizard.AddSymbol("PRJ_TYPE_APP", "arxnet");
       else if (bDbxAppType) wizard.AddSymbol("PRJ_TYPE_APP", "dbxnet");
       else wizard.AddSymbol("PRJ_TYPE_APP", "crxnet");
-      wizard.AddSymbol("ARX_CLR_SUPPORT", "NetCore");
+      wizard.AddSymbol("ARX_CLR_SUPPORT", "true");
     } else {
       if (bArxAppType) wizard.AddSymbol("PRJ_TYPE_APP", "arx");
       else if (bDbxAppType) wizard.AddSymbol("PRJ_TYPE_APP", "dbx");
@@ -45,10 +45,15 @@ function OnFinish(selProj, selObj) {
       wizard.AddSymbol("ARX_CLR_SUPPORT", "false");
     }
     //TOCHANGE Must change for every release.
-    CopyPropsFile("Autodesk.arx-2026.props", strProjectName);
-    CopyPropsFile("Autodesk.arx-2026-net.props", strProjectName);
+    CopyPropsFile("Autodesk.arx-all.props", strProjectName);
+    CopyPropsFile("Autodesk.arx-all-net.props", strProjectName);
     //TOCHANGE
     CopyPropsFile("crx.props", strProjectName);
+	//Before ObjectARX 2012, rxsdk_Releasecfg.props rxsdk_common.props and rxsdk_Debugcfg.props files were not available, 
+	//These  files  added to the project file directory
+	//CopyPropsFile("rxsdk_releasecfg.props", strProjectName)
+	//CopyPropsFile("rxsdk_debugcfg.props", strProjectName)
+	//CopyPropsFile("rxsdk_common.props", strProjectName)
 
     //selProj =CreateProject (strProjectName, strProjectPath) ; //- Use the default Win32 only project template from Visual Studio
     var strProjTemplate = RenderPrjToTemporaryFile();

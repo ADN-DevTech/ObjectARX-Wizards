@@ -121,25 +121,35 @@ namespace ArxWizCustomAction
             string ARXPATH = session["ARXPATH"];
             session.Log(" >> PatchPropsWizFiles: ARXPATH = " + ARXPATH + " / TARGETDIR = " + TARGETDIR);
             //C:\Program Files (x86)\Autodesk\ObjectARX 2026 Wizards\
-            string ACAD = session["ACAD"];
-            session.Log(" >> PatchPropsWizFiles: ACAD = " + ACAD);
+            string ACAD64 = session["ACAD64"];
+            session.Log(" >> PatchPropsWizFiles: ACAD64 = " + ACAD64);
+            string ACAD32 = session["ACAD32"];
+            session.Log(" >> PatchPropsWizFiles: ACAD32 = " + ACAD32);
 
             DirectoryInfo di = new DirectoryInfo(TARGETDIR);
-            FileInfo[] files = di.GetFiles("*2026.props", SearchOption.AllDirectories).ToArray();
+            FileInfo[] files = di.GetFiles("*all.props", SearchOption.AllDirectories).ToArray();
             session.Log(" >> PatchPropsWizFiles:   DirectoryInfo = " + files.Length.ToString());
             var _arxpath = ARXPATH;
-            var _acad = ACAD;
+            var _acad64 = ACAD64;
+            var _acad32 = ACAD32;
             foreach (FileInfo file in files)
             {
                 try
                 {
                     session.Log(" >> PatchPropsWizFiles:   =>> " + file.FullName);
                     string content = File.ReadAllText(file.FullName);
-                    content = content.Replace(@"C:\ObjectARX\", _arxpath);
-                    var from = @"C:\Program Files\Autodesk\AutoCAD 2026\";
-                    var to = _acad;
+                    content = content.Replace(@"D:\", _arxpath);
+					//content = content.Replace(@"C:\ObjectARX\", _arxpath);
+					var from = @"C:\Program Files\Autodesk\";
+                    //var from = @"C:\Program Files\Autodesk\AutoCAD 2026\";
+                    var to = _acad64;
                     session.Log($" >> PatchPropsWizFiles:   =>> replacing {from} with {to}");
                     content = content.Replace(from, to);
+					var from1 = @"C:\Program Files (x86)\Autodesk\";
+                    var to1 = _acad32;
+                    session.Log($" >> PatchPropsWizFiles:   =>> replacing {from1} with {to1}");
+                    content = content.Replace(from1, to1);					
+
                     File.WriteAllText(file.FullName, content);
                     session.Log(" >> PatchPropsWizFiles:   =>> saving");
 

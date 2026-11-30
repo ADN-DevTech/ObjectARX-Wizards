@@ -99,6 +99,23 @@ public:
 	virtual void unappended (const AcDbObject *pDbObj) ;
 
 [!endif]
+#if defined(_MSC_VER) && _MSC_VER <1500    //AutoCAD 2006-2009
+[!if DEEPCLONE]
+	//----- deepClone
+	virtual Acad::ErrorStatus deepClone (AcDbObject *pOwnerObject, AcDbObject *&pClonedObject, AcDbIdMapping &idMap, Adesk::Boolean isPrimary =true) const ;
+
+[!endif]
+[!if WBLOCKCLONE]
+	//----- wblockClone
+	virtual Acad::ErrorStatus wblockClone (AcRxObject *pOwnerObject, AcDbObject *&pClonedObject, AcDbIdMapping &idMap, Adesk::Boolean isPrimary =true) const ;
+
+[!endif]
+[!if AUTOMATION]
+	//- Automation support
+	virtual Acad::ErrorStatus getClassID (CLSID *pClsid) const ;
+
+[!endif]
+#else     //After AutoCAD 2010
 [!if DEEPCLONE]
 	//----- deepClone
 	virtual Acad::ErrorStatus subDeepClone (AcDbObject *pOwnerObject, AcDbObject *&pClonedObject, AcDbIdMapping &idMap, Adesk::Boolean isPrimary =true) const ;
@@ -114,10 +131,66 @@ public:
 	virtual Acad::ErrorStatus subGetClassID (CLSID *pClsid) const ;
 
 [!endif]
+#endif
 [!endif]
 [!if ACDBENTITY_PROTOCOLS]
 	//----- AcDbEntity protocols
 	//- Graphics protocol
+#if defined(_MSC_VER) && _MSC_VER <1500    //AutoCAD 2006-2009
+[!if IMPL_VIEWPORT]
+	virtual void viewportDraw (AcGiViewportDraw *mode) ;
+[!endif]
+	virtual Adesk::Boolean worldDraw (AcGiWorldDraw *mode) ;
+
+[!if OSNAP_PROTOCOL]
+	//- Osnap points protocol
+	virtual Acad::ErrorStatus getOsnapPoints (
+		AcDb::OsnapMode osnapMode,
+		int gsSelectionMark,
+		const AcGePoint3d &pickPoint,
+		const AcGePoint3d &lastPoint,
+		const AcGeMatrix3d &viewXform,
+		AcGePoint3dArray &snapPoints,
+		AcDbIntArray &geomIds) const ;
+	virtual Acad::ErrorStatus getOsnapPoints (
+		AcDb::OsnapMode osnapMode,
+		int gsSelectionMark,
+		const AcGePoint3d &pickPoint,
+		const AcGePoint3d &lastPoint,
+		const AcGeFastTransform &viewXform,
+		AcGePoint3dArray &snapPoints,
+		AcDbIntArray &geomIds) const ;
+	virtual Acad::ErrorStatus getOsnapPoints (
+		AcDb::OsnapMode osnapMode,
+		int gsSelectionMark,
+		const AcGePoint3d &pickPoint,
+		const AcGePoint3d &lastPoint,
+		const AcGeMatrix3d &viewXform,
+		AcGePoint3dArray &snapPoints,
+		AcDbIntArray &geomIds,
+		const AcGeMatrix3d &insertionMat) const ;
+	virtual Acad::ErrorStatus getOsnapPoints (
+		AcDb::OsnapMode osnapMode,
+		int gsSelectionMark,
+		const AcGePoint3d &pickPoint,
+		const AcGePoint3d &lastPoint,
+		const AcGeFastTransform &viewXform,
+		AcGePoint3dArray &snapPoints,
+		AcDbIntArray &geomIds,
+		const AcGeMatrix3d &insertionMat) const ;
+
+[!endif]
+[!if GRIPPOINT_PROTOCOL]
+	//- Grip points protocol
+	virtual Acad::ErrorStatus getGripPoints (AcGePoint3dArray &gripPoints, AcDbIntArray &osnapModes, AcDbIntArray &geomIds) const ;
+	virtual Acad::ErrorStatus moveGripPointsAt (const AcDbIntArray &indices, const AcGeVector3d &offset) ;
+	virtual Acad::ErrorStatus getGripPoints (
+		AcDbGripDataPtrArray &grips, const double curViewUnitSize, const int gripSize, 
+		const AcGeVector3d &curViewDir, const int bitflags) const ;
+	virtual Acad::ErrorStatus moveGripPointsAt (const AcDbVoidPtrArray &gripAppData, const AcGeVector3d &offset, const int bitflags) ;
+
+[!endif]
+#else     //After AutoCAD 2010
 protected:
 [!if IMPL_VIEWPORT]
 	virtual void subViewportDraw (AcGiViewportDraw *mode) ;
@@ -158,6 +231,7 @@ public:
 	virtual Acad::ErrorStatus subMoveGripPointsAt (const AcDbVoidPtrArray &gripAppData, const AcGeVector3d &offset, const int bitflags) ;
 
 [!endif]
+#endif
 [!endif]
 [!if ACDBCURVE_PROTOCOLS]
 [!if CURVE_PROTOCOL]

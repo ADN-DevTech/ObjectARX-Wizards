@@ -252,6 +252,34 @@ void [!output CLASS_NAME]::unappended (const AcDbObject *pDbObj) {
 }
 
 [!endif]
+#if defined(_MSC_VER) && _MSC_VER <1500    //AutoCAD 2006-2009
+[!if DEEPCLONE]
+//----- deepClone
+Acad::ErrorStatus [!output CLASS_NAME]::deepClone (AcDbObject *pOwnerObject, AcDbObject *&pClonedObject, AcDbIdMapping &idMap, Adesk::Boolean isPrimary) const {
+	assertReadEnabled () ;
+	return ([!output BASE_CLASS]::deepClone (pOwnerObject, pClonedObject, idMap, isPrimary)) ;
+}
+
+[!endif]
+[!if WBLOCKCLONE]
+//----- wblockClone
+Acad::ErrorStatus [!output CLASS_NAME]::wblockClone (AcRxObject *pOwnerObject, AcDbObject *&pClonedObject, AcDbIdMapping &idMap, Adesk::Boolean isPrimary) const {
+	assertReadEnabled () ;
+	return ([!output BASE_CLASS]::wblockClone (pOwnerObject, pClonedObject, idMap, isPrimary)) ;
+}
+
+[!endif]
+[!if AUTOMATION]
+//- Automation support
+Acad::ErrorStatus [!output CLASS_NAME]::getClassID (CLSID *pClsid) const {
+	assertReadEnabled () ;
+	//::CLSIDFromProgID (L"[!output SAFE_PROJECT_NAME].EntityComWrapperInt", pClsid) ;
+	//return (Acad::eOk) ;
+	return ([!output BASE_CLASS]::getClassID (pClsid)) ;
+}
+
+[!endif]
+#else    //After AutoCAD 2010 
 [!if DEEPCLONE]
 //----- deepClone
 Acad::ErrorStatus [!output CLASS_NAME]::subDeepClone (AcDbObject *pOwnerObject, AcDbObject *&pClonedObject, AcDbIdMapping &idMap, Adesk::Boolean isPrimary) const {
@@ -278,10 +306,131 @@ Acad::ErrorStatus [!output CLASS_NAME]::subGetClassID (CLSID *pClsid) const {
 }
 
 [!endif]
+#endif
 [!endif]
 [!if ACDBENTITY_PROTOCOLS]
 //-----------------------------------------------------------------------------
 //----- AcDbEntity protocols
+#if defined(_MSC_VER) && _MSC_VER <1500    //AutoCAD 2006-2009
+Adesk::Boolean [!output CLASS_NAME]::worldDraw (AcGiWorldDraw *mode) {
+	assertReadEnabled () ;
+[!if !IMPL_VIEWPORT]
+	return ([!output BASE_CLASS]::worldDraw (mode)) ;
+}
+
+[!else]
+	//------ Returning Adesk::kFalse here will force viewportDraw() call
+	return (Adesk::kFalse) ;
+}
+
+void [!output CLASS_NAME]::viewportDraw (AcGiViewportDraw *mode) {
+	assertReadEnabled () ;
+	[!output BASE_CLASS]::viewportDraw (mode) ;
+}
+
+[!endif]
+[!if OSNAP_PROTOCOL]
+	//- Osnap points protocol
+Acad::ErrorStatus [!output CLASS_NAME]::getOsnapPoints (
+	AcDb::OsnapMode osnapMode,
+	int gsSelectionMark,
+	const AcGePoint3d &pickPoint,
+	const AcGePoint3d &lastPoint,
+	const AcGeMatrix3d &viewXform,
+	AcGePoint3dArray &snapPoints,
+	AcDbIntArray &geomIds) const
+{
+	assertReadEnabled () ;
+	return ([!output BASE_CLASS]::getOsnapPoints (osnapMode, gsSelectionMark, pickPoint, lastPoint, viewXform, snapPoints, geomIds)) ;
+}
+
+Acad::ErrorStatus [!output CLASS_NAME]::getOsnapPoints (
+	AcDb::OsnapMode osnapMode,
+	int gsSelectionMark,
+	const AcGePoint3d &pickPoint,
+	const AcGePoint3d &lastPoint,
+	const AcGeFastTransform &viewXform,
+	AcGePoint3dArray &snapPoints,
+	AcDbIntArray &geomIds) const
+{
+	assertReadEnabled () ;
+	return ([!output BASE_CLASS]::getOsnapPoints (osnapMode, gsSelectionMark, pickPoint, lastPoint, viewXform, snapPoints, geomIds)) ;
+}
+
+Acad::ErrorStatus [!output CLASS_NAME]::getOsnapPoints (
+	AcDb::OsnapMode osnapMode,
+	int gsSelectionMark,
+	const AcGePoint3d &pickPoint,
+	const AcGePoint3d &lastPoint,
+	const AcGeMatrix3d &viewXform,
+	AcGePoint3dArray &snapPoints,
+	AcDbIntArray &geomIds,
+	const AcGeMatrix3d &insertionMat) const
+{
+	assertReadEnabled () ;
+	return ([!output BASE_CLASS]::getOsnapPoints (osnapMode, gsSelectionMark, pickPoint, lastPoint, viewXform, snapPoints, geomIds, insertionMat)) ;
+}
+
+Acad::ErrorStatus [!output CLASS_NAME]::getOsnapPoints (
+	AcDb::OsnapMode osnapMode,
+	int gsSelectionMark,
+	const AcGePoint3d & pickPoint,
+	const AcGePoint3d & lastPoint,
+	const AcGeFastTransform & viewXform,
+	AcGePoint3dArray &snapPoints,
+	AcDbIntArray &geomIds,
+	const AcGeMatrix3d &insertionMat) const
+{
+	assertReadEnabled () ;
+	return ([!output BASE_CLASS]::getOsnapPoints (osnapMode, gsSelectionMark, pickPoint, lastPoint, viewXform, snapPoints, geomIds, insertionMat)) ;
+}
+
+[!endif]
+[!if GRIPPOINT_PROTOCOL]
+//- Grip points protocol
+Acad::ErrorStatus [!output CLASS_NAME]::getGripPoints (
+	AcGePoint3dArray &gripPoints, AcDbIntArray &osnapModes, AcDbIntArray &geomIds
+) const {
+	assertReadEnabled () ;
+	//----- This method is never called unless you return eNotImplemented 
+	//----- from the new getGripPoints() method below (which is the default implementation)
+
+	return ([!output BASE_CLASS]::getGripPoints (gripPoints, osnapModes, geomIds)) ;
+}
+
+Acad::ErrorStatus [!output CLASS_NAME]::moveGripPointsAt (const AcDbIntArray &indices, const AcGeVector3d &offset) {
+	assertWriteEnabled () ;
+	//----- This method is never called unless you return eNotImplemented 
+	//----- from the new moveGripPointsAt() method below (which is the default implementation)
+
+	return ([!output BASE_CLASS]::moveGripPointsAt (indices, offset)) ;
+}
+
+Acad::ErrorStatus [!output CLASS_NAME]::getGripPoints (
+	AcDbGripDataPtrArray &grips, const double curViewUnitSize, const int gripSize, 
+	const AcGeVector3d &curViewDir, const int bitflags
+) const {
+	assertReadEnabled () ;
+
+	//----- If you return eNotImplemented here, that will force AutoCAD to call
+	//----- the older getGripPoints() implementation. The call below may return
+	//----- eNotImplemented depending of your base class.
+	return ([!output BASE_CLASS]::getGripPoints (grips, curViewUnitSize, gripSize, curViewDir, bitflags)) ;
+}
+
+Acad::ErrorStatus [!output CLASS_NAME]::moveGripPointsAt (
+	const AcDbVoidPtrArray &gripAppData, const AcGeVector3d &offset,
+	const int bitflags
+) {
+	assertWriteEnabled () ;
+
+	//----- If you return eNotImplemented here, that will force AutoCAD to call
+	//----- the older getGripPoints() implementation. The call below may return
+	//----- eNotImplemented depending of your base class.
+	return ([!output BASE_CLASS]::moveGripPointsAt (gripAppData, offset, bitflags)) ;
+}
+[!endif]
+#else     //After AutoCAD 2010
 Adesk::Boolean [!output CLASS_NAME]::subWorldDraw (AcGiWorldDraw *mode) {
 	assertReadEnabled () ;
 [!if !IMPL_VIEWPORT]
@@ -383,6 +532,7 @@ Acad::ErrorStatus [!output CLASS_NAME]::subMoveGripPointsAt (
 	return ([!output BASE_CLASS]::subMoveGripPointsAt (gripAppData, offset, bitflags)) ;
 }
 [!endif]
+#endif
 
 [!endif]
 [!if ACDBCURVE_PROTOCOLS]
